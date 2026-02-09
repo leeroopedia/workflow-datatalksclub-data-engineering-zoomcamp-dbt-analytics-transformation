@@ -1,0 +1,36 @@
+# Example dbt profiles configuration
+# Copy this file to ~/.dbt/profiles.yml and update with your credentials
+#
+# For DuckDB (local development):
+#   No additional setup needed - DuckDB runs in-process
+#
+# For BigQuery (cloud deployment):
+#   Set GCP_PROJECT_ID environment variable or replace the placeholder below
+
+taxi_rides_ny:
+  target: dev  # Default target when running dbt commands
+
+  outputs:
+    # Local development with DuckDB
+    dev:
+      type: duckdb
+      path: "data/taxi_rides_ny.duckdb"
+      schema: dev
+      threads: 4
+
+    # Local production with DuckDB
+    prod:
+      type: duckdb
+      path: "data/taxi_rides_ny.duckdb"
+      schema: prod
+      threads: 4
+
+    # Cloud deployment with BigQuery
+    # bigquery:
+    #   type: bigquery
+    #   method: service-account
+    #   project: "{{ env_var('GCP_PROJECT_ID') }}"
+    #   dataset: nytaxi
+    #   threads: 4
+    #   keyfile: /path/to/your/service-account-key.json
+    #   location: US
